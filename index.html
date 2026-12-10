@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lead Loans &amp; Investment Plc — Banking, Funding &amp; Loans</title>
+<meta name="description" content="Lead Loans &amp; Investment Plc provides online banking, project and investment funding, and secured loans for individuals and small businesses across Nigeria, South Africa and the Netherlands.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a1a2f'/%3E%3Cpath d='M22 16v32h20' stroke='%23d8a94b' stroke-width='6' fill='none' stroke-linecap='square'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0a1a2f;
+    --navy-2:#102a47;
+    --gold:#d8a94b;
+    --gold-2:#b98a30;
+    --ink:#0d1b2a;
+    --muted:#5d6d7e;
+    --line:#e2e8ef;
+    --soft:#f4f7fa;
+    --radius:14px;
+    --max:1160px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    color:var(--ink);
+    background:#fff;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:Sora,Inter,sans-serif;line-height:1.15;margin:0 0 .5em;letter-spacing:-.02em}
+  h1{font-size:clamp(2.1rem,5vw,3.5rem)}
+  h2{font-size:clamp(1.6rem,3.4vw,2.4rem)}
+  h3{font-size:1.15rem}
+  p{margin:0 0 1rem}
+  a{color:inherit}
+  img,svg{display:block;max-width:100%}
+  .wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+  section{scroll-margin-top:88px}
+  .eyebrow{
+    display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold-2);margin-bottom:.9rem;
+  }
+  .lede{font-size:1.06rem;color:var(--muted);max-width:62ch}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+    font:600 .95rem/1 Inter,sans-serif;padding:.95rem 1.6rem;border-radius:999px;
+    border:1px solid transparent;cursor:pointer;text-decoration:none;
+    transition:transform .15s ease,background .15s ease,color .15s ease,border-color .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:var(--gold);color:#22180a}
+  .btn-gold:hover{background:#e8bb60}
+  .btn-ghost{border-color:rgba(255,255,255,.28);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy-2)}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+  /* Header */
+  .site-header{
+    position:sticky;top:0;z-index:50;background:rgba(10,26,47,.96);
+    backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.09);
+  }
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;height:74px;gap:1rem}
+  .brand{display:flex;align-items:center;gap:.65rem;color:#fff;text-decoration:none}
+  .brand-mark{
+    width:38px;height:38px;border-radius:9px;background:var(--navy-2);
+    display:grid;place-items:center;border:1px solid rgba(216,169,75,.45);flex:none;
+  }
+  .brand-mark svg{width:20px;height:20px}
+  .brand-name{font-family:Sora,sans-serif;font-weight:700;font-size:.98rem;letter-spacing:-.01em;line-height:1.2}
+  .brand-name span{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-top:2px}
+  .nav-links{display:flex;align-items:center;gap:1.6rem;list-style:none;margin:0;padding:0}
+  .nav-links a{color:rgba(255,255,255,.82);text-decoration:none;font-size:.9rem;font-weight:500}
+  .nav-links a:hover{color:#fff}
+  .nav-cta{display:flex;align-items:center;gap:.6rem}
+  .nav-toggle{
+    display:none;background:none;border:1px solid rgba(255,255,255,.3);border-radius:9px;
+    width:42px;height:42px;cursor:pointer;color:#fff;padding:0;place-items:center;
+  }
+  @media (max-width:900px){
+    .nav-links{
+      position:absolute;top:74px;left:0;right:0;flex-direction:column;align-items:stretch;
+      gap:0;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.12);
+      padding:.5rem 0;display:none;
+    }
+    .nav-links[data-open="true"]{display:flex}
+    .nav-links a{padding:.85rem 24px;font-size:.95rem;border-top:1px solid rgba(255,255,255,.07)}
+    .nav-toggle{display:grid}
+    .nav-cta .btn{display:none}
+  }
+
+  /* Hero */
+  .hero{
+    position:relative;background:var(--navy);color:#fff;overflow:hidden;
+    padding:clamp(3.5rem,8vw,6.5rem) 0 clamp(3rem,6vw,5rem);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(60% 70% at 82% 12%,rgba(216,169,75,.18),transparent 62%),
+      radial-gradient(55% 60% at 8% 92%,rgba(29,86,140,.5),transparent 60%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;opacity:.5;
+    background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(80% 80% at 50% 40%,#000,transparent 78%);
+  }
+  .hero .wrap{position:relative;z-index:1;max-width:940px}
+  .hero h1{max-width:19ch}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{color:rgba(255,255,255,.8);font-size:1.1rem;max-width:56ch;margin-bottom:2rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-bottom:2.6rem}
+  .hero-facts{display:flex;flex-wrap:wrap;gap:2.2rem;padding-top:1.8rem;border-top:1px solid rgba(255,255,255,.14)}
+  .hero-facts div{min-width:110px}
+  .hero-facts dt{font-family:Sora,sans-serif;font-size:1.4rem;font-weight:700;color:var(--gold)}
+  .hero-facts dd{margin:0;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+
+  /* Sections */
+  .band{padding:clamp(3.5rem,7vw,6rem) 0}
+  .band-soft{background:var(--soft);border-block:1px solid var(--line)}
+  .sec-head{max-width:640px;margin-bottom:2.8rem}
+
+  /* Services */
+  .cards{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(265px,1fr))}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:1.9rem;display:flex;flex-direction:column;
+    transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+  }
+  .card:hover{border-color:#c9d4e0;box-shadow:0 16px 40px -26px rgba(13,27,42,.4);transform:translateY(-3px)}
+  .card-icon{
+    width:46px;height:46px;border-radius:11px;background:var(--navy);
+    display:grid;place-items:center;margin-bottom:1.2rem;flex:none;
+  }
+  .card-icon svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .card p{color:var(--muted);font-size:.95rem;margin-bottom:1.2rem}
+  .card ul{margin:0 0 1.4rem;padding-left:1.1rem;color:var(--muted);font-size:.9rem}
+  .card li{margin-bottom:.35rem}
+  .card .card-foot{margin-top:auto;font-size:.85rem;font-weight:600;color:var(--gold-2)}
+
+  /* Steps */
+  .steps{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));counter-reset:s}
+  .step{position:relative;padding-top:3.2rem}
+  .step::before{
+    counter-increment:s;content:"0" counter(s);
+    position:absolute;top:0;left:0;font-family:Sora,sans-serif;font-weight:700;
+    font-size:1.05rem;color:var(--navy);background:var(--gold);
+    width:40px;height:40px;border-radius:10px;display:grid;place-items:center;
+  }
+  .step h3{font-size:1rem}
+  .step p{color:var(--muted);font-size:.92rem;margin:0}
+
+  /* Calculator */
+  .calc{
+    display:grid;gap:0;grid-template-columns:1.1fr .9fr;
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  }
+  @media (max-width:780px){.calc{grid-template-columns:1fr}}
+  .calc-form{padding:clamp(1.5rem,3vw,2.4rem)}
+  .calc-out{
+    background:var(--navy);color:#fff;padding:clamp(1.5rem,3vw,2.4rem);
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .calc-out .big{font-family:Sora,sans-serif;font-size:clamp(1.8rem,4vw,2.4rem);font-weight:700;color:var(--gold);line-height:1.1}
+  .calc-out .cap{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:.4rem}
+  .calc-out .fine{font-size:.76rem;color:rgba(255,255,255,.55);margin:1.1rem 0 0}
+  .calc-out .row{margin-bottom:1.1rem}
+
+  /* Forms */
+  .field{margin-bottom:1.05rem}
+  label{display:block;font-size:.82rem;font-weight:600;letter-spacing:.02em;margin-bottom:.4rem;color:var(--ink)}
+  label .req{color:var(--gold-2)}
+  .input,.select,.textarea{
+    width:100%;font:400 .95rem/1.5 Inter,sans-serif;color:var(--ink);
+    background:#fff;border:1px solid #ccd6e0;border-radius:10px;padding:.8rem .9rem;
+    transition:border-color .15s ease,box-shadow .15s ease;
+  }
+  .input:focus,.select:focus,.textarea:focus{
+    outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(216,169,75,.22);
+  }
+  .textarea{min-height:110px;resize:vertical}
+  .select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' stroke='%235d6d7e' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right .9rem center;padding-right:2.4rem}
+  .hint{font-size:.76rem;color:var(--muted);margin:.35rem 0 0}
+  .grid-2{display:grid;gap:0 1.1rem;grid-template-columns:1fr 1fr}
+  @media (max-width:640px){.grid-2{grid-template-columns:1fr}}
+  .consent{display:flex;gap:.65rem;align-items:flex-start;margin:1.2rem 0 1.4rem}
+  .consent input{margin-top:.3rem;width:18px;height:18px;accent-color:var(--gold-2);flex:none}
+  .consent label{font-weight:400;font-size:.85rem;color:var(--muted);margin:0}
+
+  /* Apply layout */
+  .apply-grid{display:grid;gap:clamp(1.6rem,4vw,3.4rem);grid-template-columns:.85fr 1.15fr;align-items:start}
+  @media (max-width:900px){.apply-grid{grid-template-columns:1fr}}
+  .apply-aside{position:sticky;top:100px}
+  @media (max-width:900px){.apply-aside{position:static}}
+  .aside-box{background:var(--navy);color:#fff;border-radius:var(--radius);padding:1.8rem}
+  .aside-box h3{color:#fff;font-size:1.05rem}
+  .aside-box ul{list-style:none;margin:0;padding:0;font-size:.88rem;color:rgba(255,255,255,.78)}
+  .aside-box li{display:flex;gap:.6rem;margin-bottom:.75rem}
+  .aside-box li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:.55rem;flex:none}
+  .form-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.4rem,3vw,2.2rem)}
+  .form-status{margin-top:1rem;font-size:.88rem;border-radius:10px;padding:.85rem 1rem;display:none}
+  .form-status[data-show="true"]{display:block}
+  .form-status[data-kind="ok"]{background:#e9f6ee;color:#1c6b3c;border:1px solid #b9e3c9}
+  .form-status[data-kind="err"]{background:#fdecec;color:#8c2222;border:1px solid #f3c4c4}
+
+  /* Contact */
+  .office-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+  .office{border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;background:#fff}
+  .office[data-hq]{border-color:var(--gold);box-shadow:0 18px 44px -30px rgba(216,169,75,.9)}
+  .office .tag{
+    display:inline-block;font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--gold-2);background:rgba(216,169,75,.14);border-radius:999px;padding:.28rem .6rem;margin-bottom:.9rem;
+  }
+  .office[data-hq] .tag{background:var(--gold);color:#22180a}
+  .office h3{font-size:1.05rem;margin-bottom:.6rem}
+  .office address{font-style:normal;color:var(--muted);font-size:.9rem;line-height:1.65}
+  .office .meta{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.85rem}
+  .office .meta a{text-decoration:none;font-weight:600;color:var(--navy)}
+  .office .meta a:hover{color:var(--gold-2)}
+  .office .meta span{display:block;color:var(--muted);font-size:.8rem;margin-top:.3rem}
+
+  /* Footer */
+  .site-footer{background:var(--navy);color:rgba(255,255,255,.65);padding:3rem 0 2rem;font-size:.86rem}
+  .footer-top{display:grid;gap:2rem;grid-template-columns:1.4fr 1fr 1fr;padding-bottom:2rem;border-bottom:1px solid rgba(255,255,255,.12)}
+  @media (max-width:760px){.footer-top{grid-template-columns:1fr}}
+  .site-footer h4{color:#fff;font-size:.8rem;letter-spacing:.13em;text-transform:uppercase;margin-bottom:.9rem}
+  .site-footer ul{list-style:none;margin:0;padding:0}
+  .site-footer li{margin-bottom:.5rem}
+  .site-footer a{text-decoration:none}
+  .site-footer a:hover{color:var(--gold)}
+  .footer-legal{padding-top:1.6rem;font-size:.76rem;color:rgba(255,255,255,.45);max-width:80ch}
+  .brand-foot{color:#fff;font-family:Sora,sans-serif;font-weight:700;font-size:1rem;margin-bottom:.6rem}
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#d8a94b" stroke-width="2.2" stroke-linecap="square"><path d="M8 4v16h9"/></svg>
+      </span>
+      <span class="brand-name">Lead Loans<span>&amp; Investment Plc</span></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#calculator">Repayments</a></li>
+        <li><a href="#contact">Offices</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-gold" href="#apply">Apply now</a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Licensed lending &amp; project finance</span>
+      <h1>Capital that moves at the speed of your <em>ambition</em>.</h1>
+      <p>Online banking, project funding and straightforward loans for individuals and small businesses — assessed by people, decided in days, not quarters.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#apply">Start an application</a>
+        <a class="btn btn-ghost" href="#services">See what we fund</a>
+      </div>
+      <dl class="hero-facts">
+        <div><dt>48h</dt><dd>Decision target</dd></div>
+        <div><dt>3</dt><dd>Country offices</dd></div>
+        <div><dt>5–60</dt><dd>Month tenors</dd></div>
+        <div><dt>₦ / € / R</dt><dd>Multi-currency</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">What we do</span>
+        <h2>Three services, one account relationship</h2>
+        <p class="lede">Lead Loans &amp; Investment Plc funds working capital and growth projects, and holds the deposit relationship alongside them. You deal with one institution instead of four.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg>
+          </span>
+          <h3>Online banking</h3>
+          <p>A full account from a browser, with the controls a small business actually needs.</p>
+          <ul>
+            <li>Instant transfers and scheduled payments</li>
+            <li>Multi-currency accounts and virtual cards</li>
+            <li>Downloadable statements and reconciliation</li>
+          </ul>
+          <span class="card-foot">Open in under 10 minutes</span>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          </span>
+          <h3>Project &amp; investment funding</h3>
+          <p>Structured capital for ventures with a defined plan, budget and repayment source.</p>
+          <ul>
+            <li>Solar, agro-processing and light manufacturing</li>
+            <li>Equity participation from ₦25m / €50k</li>
+            <li>Milestone drawdowns against verified spend</li>
+          </ul>
+          <span class="card-foot">Deal team assigned per project</span>
+        </article>
+        <article class="card">
+          <span class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>
+          </span>
+          <h3>Loans for people &amp; small business</h3>
+          <p>Personal and SME facilities priced on affordability, not on paperwork volume.</p>
+          <ul>
+            <li>₦100k – ₦20m, or local equivalent</li>
+            <li>Working capital, stock, equipment, school fees</li>
+            <li>Fixed monthly repayments, no balloon surprises</li>
+          </ul>
+          <span class="card-foot">Soft-search eligibility check</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-soft" id="process">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Four steps, no branch visit</h2>
+        <p class="lede">The whole journey runs on WhatsApp and the portal. We ask for identification once, then keep it on file.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><h3>Apply on WhatsApp</h3><p>Send your name, the amount, why you need it and one valid ID. Two minutes of typing.</p></div>
+        <div class="step"><h3>Affordability review</h3><p>A credit officer calls within one working day to confirm income, obligations and the repayment source.</p></div>
+        <div class="step"><h3>Offer in writing</h3><p>You receive the rate, tenor, total cost and fees as a single schedule before signing anything.</p></div>
+        <div class="step"><h3>Disbursement</h3><p>Funds land in your Lead account. Repayments are debited automatically on your chosen date.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="calculator">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Repayments</span>
+        <h2>Work out the monthly figure first</h2>
+        <p class="lede">Indicative only, at 24% per annum reducing balance. Your actual rate is set after review and depends on the facility and tenor.</p>
+      </div>
+      <div class="calc">
+        <div class="calc-form">
+          <div class="field">
+            <label for="calcAmount">Amount</label>
+            <input class="input" id="calcAmount" type="number" min="1000" step="1000" value="1500000" inputmode="numeric">
+          </div>
+          <div class="field">
+            <label for="calcTenor">Tenor</label>
+            <select class="select" id="calcTenor">
+              <option value="6">6 months</option>
+              <option value="12" selected>12 months</option>
+              <option value="24">24 months</option>
+              <option value="36">36 months</option>
+              <option value="60">60 months</option>
+            </select>
+          </div>
+          <p class="hint">Currency follows the selector on the application form.</p>
+        </div>
+        <div class="calc-out">
+          <div class="row">
+            <div class="cap">Estimated monthly</div>
+            <div class="big" id="calcMonthly">—</div>
+          </div>
+          <div class="row">
+            <div class="cap">Total repayable</div>
+            <div id="calcTotal" style="font-weight:600">—</div>
+          </div>
+          <p class="fine" id="calcNote">Illustration at 24% p.a. reducing balance. Excludes arrangement fee and insurance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-soft" id="apply">
+    <div class="wrap">
+      <div class="apply-grid">
+        <div class="apply-aside">
+          <div class="aside-box">
+            <h3>Before you apply</h3>
+            <ul>
+              <li>Be 21 or over, or trading 12 months as a business.</li>
+              <li>Have one valid ID: international passport, work ID, national ID or driver's licence.</li>
+              <li>Know your monthly income and existing obligations.</li>
+              <li>Expect a call from a Lagos, Johannesburg or Amsterdam number.</li>
+            </ul>
+            <p style="font-size:.8rem;color:rgba(255,255,255,.6);margin:1.2rem 0 0">Submitting opens WhatsApp with your details pre-filled. Nothing is stored on this page — you press send.</p>
+          </div>
+        </div>
+
+        <div class="form-panel">
+          <h2 style="font-size:1.5rem">Loan application</h2>
+          <p class="lede" style="font-size:.92rem;margin-bottom:1.6rem">All fields marked <span class="req">*</span> are needed before we can assess you.</p>
+
+          <form id="loanForm">
+            <div class="grid-2">
+              <div class="field">
+                <label for="fullName">Full name <span class="req">*</span></label>
+                <input class="input" id="fullName" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="phone">Phone / WhatsApp <span class="req">*</span></label>
+                <input class="input" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+234…" required>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="loanType">Facility type <span class="req">*</span></label>
+                <select class="select" id="loanType" name="facility" required>
+                  <option value="" selected disabled>Choose one</option>
+                  <option>Personal loan</option>
+                  <option>Small business loan</option>
+                  <option>Project funding</option>
+                  <option>Investment funding</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="currency">Currency <span class="req">*</span></label>
+                <select class="select" id="currency" name="currency" required>
+                  <option value="NGN" selected>NGN — Naira</option>
+                  <option value="ZAR">ZAR — Rand</option>
+                  <option value="EUR">EUR — Euro</option>
+                  <option value="USD">USD — Dollar</option>
+                  <option value="GBP">GBP — Pound</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="amount">Amount applied for <span class="req">*</span></label>
+              <input class="input" id="amount" name="amount" type="number" min="1000" step="1000" inputmode="numeric" required>
+              <p class="hint">Figures only. Minimum ₦100,000 or equivalent.</p>
+            </div>
+
+            <div class="field">
+              <label for="reason">Reason for the loan <span class="req">*</span></label>
+              <textarea class="textarea" id="reason" name="reason" required placeholder="What the funds are for, how they generate or free up cash, and your repayment source."></textarea>
+            </div>
+
+            <div class="grid-2">
+              <div class="field">
+                <label for="idType">Identification type <span class="req">*</span></label>
+                <select class="select" id="idType" name="idType" required>
+                  <option value="" selected disabled>Choose one</option>
+                  <option>International passport</option>
+                  <option>Work ID</option>
+                  <option>National ID</option>
+                  <option>Driver's licence</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="idNumber">ID number <span class="req">*</span></label>
+                <input class="input" id="idNumber" name="idNumber" type="text" minlength="5" required>
+                <p class="hint">Exactly as printed. We may ask for a photo.</p>
+              </div>
+            </div>
+
+            <div class="consent">
+              <input type="checkbox" id="consent" name="consent" required>
+              <label for="consent">I confirm the details are accurate and consent to a credit check and to being contacted on WhatsApp about this application.</label>
+            </div>
+
+            <button class="btn btn-navy" type="submit" style="width:100%">Send application on WhatsApp</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Offices</span>
+        <h2>Three offices, one credit committee</h2>
+        <p class="lede">Applications are routed to the office covering your jurisdiction. Walk-ins are seen by appointment.</p>
+      </div>
+      <div class="office-grid">
+        <article class="office">
+          <span class="tag">Netherlands</span>
+          <h3>Amsterdam</h3>
+          <address>
+            Keizersgracht 241<br>
+            1016 EA Amsterdam<br>
+            Netherlands
+          </address>
+          <div class="meta">
+            <a href="tel:+31208084417">+31 20 808 4417</a>
+            <span>Mon–Fri, 09:00–17:00 CET</span>
+          </div>
+        </article>
+        <article class="office">
+          <span class="tag">South Africa</span>
+          <h3>Johannesburg</h3>
+          <address>
+            Building 3, Sandton Gate<br>
+            1 Boundary Road, Sandton<br>
+            Johannesburg, 2196
+          </address>
+          <div class="meta">
+            <a href="tel:+27112348890">+27 11 234 8890</a>
+            <span>Mon–Fri, 08:00–16:30 SAST</span>
+          </div>
+        </article>
+        <article class="office" data-hq>
+          <span class="tag">Head office</span>
+          <h3>Lagos</h3>
+          <address>
+            Plot 12, Adeola Odeku Street<br>
+            Victoria Island<br>
+            Lagos 106104, Nigeria
+          </address>
+          <div class="meta">
+            <a href="https://wa.me/+2347046426828" target="_blank" rel="noopener">+234 704 642 6828</a>
+            <span>Mon–Fri, 08:00–17:00 WAT</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="brand-foot">Lead Loans &amp; Investment Plc</div>
+        <p>Online banking, project finance and small-business lending across three markets. Decisions made by credit officers, not algorithms alone.</p>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#process">How it works</a></li>
+          <li><a href="#apply">Apply</a></li>
+          <li><a href="#contact">Offices</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://wa.me/2347046426828" target="_blank" rel="noopener">WhatsApp the Lagos desk</a></li>
+          <li><a href="tel:+27112348890">Johannesburg office</a></li>
+          <li><a href="tel:+31208084417">Amsterdam office</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-legal">
+      Lead Loans &amp; Investment Plc. Registered in Nigeria, RC 0000000. Lending is subject to status, affordability assessment and credit approval. Rates and tenors are indicative until confirmed in a written offer. Figures shown by the repayment calculator are illustrations and exclude fees and insurance. Office addresses, registration numbers and phone lines are placeholders to be confirmed before launch.
+    </p>
+    <p class="footer-legal" style="padding-top:.6rem">© <span id="year">2026</span> Lead Loans &amp; Investment Plc. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var WHATSAPP_NUMBER = '2347046426828'; // international format, digits only
+
+  /* Mobile nav */
+  var toggle = document.getElementById('navToggle');
+  var links = document.getElementById('navLinks');
+  toggle.addEventListener('click', function () {
+    var open = links.getAttribute('data-open') === 'true';
+    links.setAttribute('data-open', String(!open));
+    toggle.setAttribute('aria-expanded', String(!open));
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') {
+      links.setAttribute('data-open', 'false');
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* Calculator */
+  var SYMBOL = { NGN: '₦', ZAR: 'R', EUR: '€', USD: '$', GBP: '£' };
+  var RATE_MONTHLY = 0.24 / 12;
+
+  var calcAmount = document.getElementById('calcAmount');
+  var calcTenor = document.getElementById('calcTenor');
+  var currencySelect = document.getElementById('currency');
+  var outMonthly = document.getElementById('calcMonthly');
+  var outTotal = document.getElementById('calcTotal');
+
+  function money(value, symbol) {
+    return symbol + Math.round(value).toLocaleString('en-US');
+  }
+
+  function recalc() {
+    var symbol = SYMBOL[currencySelect.value] || '';
+    var principal = Math.max(Number(calcAmount.value) || 0, 0);
+    var months = Number(calcTenor.value) || 12;
+
+    if (!principal) {
+      outMonthly.textContent = '—';
+      outTotal.textContent = '—';
+      return;
+    }
+
+    var monthly = principal * RATE_MONTHLY / (1 - Math.pow(1 + RATE_MONTHLY, -months));
+    outMonthly.textContent = money(monthly, symbol);
+    outTotal.textContent = money(monthly * months, symbol);
+  }
+
+  calcAmount.addEventListener('input', recalc);
+  calcTenor.addEventListener('change', recalc);
+  currencySelect.addEventListener('change', recalc);
+  recalc();
+
+  /* Application form -> WhatsApp */
+  var form = document.getElementById('loanForm');
+  var status = document.getElementById('formStatus');
+
+  function showStatus(kind, message) {
+    status.setAttribute('data-kind', kind);
+    status.setAttribute('data-show', 'true');
+    status.textContent = message;
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    var data = new FormData(form);
+    var clean = function (key) { return (data.get(key) || '').toString().trim(); };
+
+    var currency = clean('currency');
+    var symbol = SYMBOL[currency] || '';
+    var rawAmount = Number(clean('amount')) || 0;
+
+    var lines = [
+      '*New loan application — Lead Loans & Investment Plc*',
+      '',
+      'Name: ' + clean('name'),
+      'Phone: ' + clean('phone'),
+      'Facility: ' + clean('facility'),
+      'Amount: ' + symbol + rawAmount.toLocaleString('en-US') + ' ' + currency,
+      'Reason: ' + clean('reason'),
+      'ID type: ' + clean('idType'),
+      'ID number: ' + clean('idNumber')
+    ];
+
+    var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(lines.join('\n'));
+
+    var opened = window.open(url, '_blank', 'noopener');
+    if (!opened) {
+      showStatus('err', 'Your browser blocked the new tab. Allow pop-ups for this page, or tap the button again.');
+      return;
+    }
+
+    showStatus('ok', 'WhatsApp should be open with your application pre-filled. Press send in WhatsApp to deliver it — nothing is sent until you do.');
+    form.reset();
+    recalc();
+  });
+})();
+</script>
+</body>
+</html>
