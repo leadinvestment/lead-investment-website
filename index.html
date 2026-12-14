@@ -456,7 +456,7 @@
                   <option value="USD" selected>USD — Dollar</option>
                   <option value="ZAR">ZAR — Rand</option>
                   <option value="EUR">EUR — Euro</option>
-                  <option value="VND">VND — Niara</option>
+                  <option value="VND">VND — Dong</option>
                   <option value="GBP">GBP — Pound</option>
                 </select>
               </div>
@@ -612,7 +612,7 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   /* Calculator */
-  var SYMBOL = { VND: 'VND', ZAR: 'R', EUR: '€', USD: '$', GBP: '£' };
+  var SYMBOL = { DONG: 'VND', ZAR: 'R', EUR: '€', USD: '$', GBP: '£' };
   var RATE_MONTHLY = 0.24 / 12;
 
   var calcAmount = document.getElementById('calcAmount');
