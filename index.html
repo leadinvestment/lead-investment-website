@@ -291,7 +291,7 @@
         <div><dt>48h</dt><dd>Decision target</dd></div>
         <div><dt>3</dt><dd>Country offices</dd></div>
         <div><dt>5–60</dt><dd>Month tenors</dd></div>
-        <div><dt>$ / € / VND</dt><dd>Multi-currency</dd></div>
+        <div><dt>$ / € / GBP</dt><dd>Multi-currency</dd></div>
       </dl>
     </div>
   </section>
@@ -456,7 +456,7 @@
                   <option value="USD" selected>USD — Dollar</option>
                   <option value="ZAR">ZAR — Rand</option>
                   <option value="EUR">EUR — Euro</option>
-                  <option value="VND">VND — Dong</option>
+                  <option value="NGN">NGN — Niara</option>
                   <option value="GBP">GBP — Pound</option>
                 </select>
               </div>
@@ -540,13 +540,12 @@
         </article>
         <article class="office" data-hq>
           <span class="tag">Head office</span>
-          <h3>Vietnam</h3>
+          <h3>Nigeria</h3>
           <address>
-            Sonatus Building, 25th Floor, 15 Le Thanh Ton Street, Sai Gon Ward, >
-            Ho Chi Minh City 700000, Vietnam
+            238 Abiola way, Ikeja, Lagos, Nigeria
           </address>
           <div class="meta">
-            <a href="https://wa.me/+84843479818" target="_blank" rel="noopener">+84 84 347 9818</a>
+            <a href="https://wa.me/+2347046426828" target="_blank" rel="noopener">+2347046426828</a>
             <span>Mon–Fri, 08:00–17:00 WAT</span>
           </div>
         </article>
@@ -575,11 +574,11 @@
       <div>
         <h4>Contact</h4>
         <ul>
-          <li><a href="https://wa.me/+84843479818" target="_blank" rel="noopener">WhatsApp the Lagos desk</a></li>
+          <li><a href="https://wa.me/+2347046426828" target="_blank" rel="noopener">WhatsApp the Lagos desk</a></li>
           <li><a href="tel:+2711234890">Johannesburg office</a></li>
           <li><a href="tel:+3120808417">Amsterdam office</a></li>
         </ul>
-      </div>
+      </div>    
     </div>
     <p class="footer-legal">
       Lead Loans &amp; Investment Plc. Registered in Nigeria, RC 0000000. Lending is subject to status, affordability assessment and credit approval. Rates and tenors are indicative until confirmed in a written offer. Figures shown by the repayment calculator are illustrations and exclude fees and insurance. Office addresses, registration numbers and phone lines are placeholders to be confirmed before launch.
@@ -592,7 +591,7 @@
 (function () {
   'use strict';
 
-  var WHATSAPP_NUMBER = '84843479818'; // international format, digits only
+  var WHATSAPP_NUMBER = '2347046426828'; // international format, digits only
 
   /* Mobile nav */
   var toggle = document.getElementById('navToggle');
@@ -612,7 +611,7 @@
   document.getElementById('year').textContent = new Date().getFullYear();
 
   /* Calculator */
-  var SYMBOL = { DONG: 'VND', ZAR: 'R', EUR: '€', USD: '$', GBP: '£' };
+  var SYMBOL = { NGN: 'N', ZAR: 'R', EUR: '€', USD: '$', GBP: '£' };
   var RATE_MONTHLY = 0.24 / 12;
 
   var calcAmount = document.getElementById('calcAmount');
